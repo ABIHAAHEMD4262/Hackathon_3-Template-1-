@@ -3,7 +3,8 @@ import { Product } from "../../../../types/products";
 import { groq } from "next-sanity";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
-import Link from "next/link";
+import SizePicker from "@/components/SizePicker";
+import AddToCartButton from "@/components/AddToCartButton";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -77,7 +78,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {/* Price and Discount */}
           <div className="flex items-center space-x-4">
-            {product.discountPercent && (
+            {product.discountPercent > 0 && (
               <span className="text-lg text-gray-500 line-through">
                 ${(product.price + (product.price * product.discountPercent) / 100).toFixed(2)}
               </span>
@@ -85,7 +86,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <span className="text-3xl font-bold text-blue-600">
               ${product.price.toFixed(2)}
             </span>
-            {product.discountPercent && (
+            {product.discountPercent > 0 && (
               <span className="text-sm bg-red-100 text-red-600 px-2 py-1 rounded-full">
                 {product.discountPercent}% OFF
               </span>
@@ -127,29 +128,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {/* Available Sizes */}
           {product.sizes?.length > 0 && (
-            <div>
-              <p className="font-semibold text-lg text-gray-800 mt-6">
-                Choose Size:
-              </p>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {product.sizes.map((size: string) => (
-                  <span
-                    key={size}
-                    className="px-4 py-2 border border-gray-300 bg-gray-100 rounded-full cursor-pointer hover:bg-blue-500 hover:text-white transition-all duration-200"
-                  >
-                    {size}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <SizePicker sizes={product.sizes} category={product.category} />
           )}
 
           {/* Add to Cart Button */}
-          <Link href={'/cart'}>
-            <button className="w-full md:w-auto bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-200 ease-in-out mt-8">
-              View Checkout
-            </button>
-          </Link>
+          <AddToCartButton product={product} />
         </div>
       </div>
     </div>
