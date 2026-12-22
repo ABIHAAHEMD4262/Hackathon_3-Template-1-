@@ -1,11 +1,10 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { Product } from "../../../types/products";
-import { addToCart, getAllProducts } from "../actions/action";
+import { getAllProducts } from "../actions/action";
 import Image from "next/image";
 import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
-import Swal from "sweetalert2";
 
 
 const ShopPage = () => {
@@ -23,18 +22,6 @@ const ShopPage = () => {
     };
     fetchProducts();
   }, []);
-
-  const handleAddToCart = (e: React.MouseEvent, product: Product) => {
-    e.preventDefault();
-    Swal.fire({
-      position: "top-right",
-      icon: "success",
-      title: `${product.name} added to cart`,
-      showConfirmButton: false,
-      timer: 1000,
-    });
-    addToCart(product);
-  };
 
   useEffect(() => {
     if (!category && !size && priceRange === 100) {
@@ -124,8 +111,8 @@ const ShopPage = () => {
             )}
             
             <Link href={`/products/${product.slug.current}`}>
-              <button className="bg-black text-white font-semibold w-full py-3 rounded-lg shadow-md hover:shadow-lg hover:scale-110 transition-transform duration-200 ease-in-out mt-3" onClick={(e) => handleAddToCart(e, product)}>
-                Add To Cart
+              <button className="bg-black text-white font-semibold w-full py-3 rounded-lg shadow-md hover:shadow-lg hover:scale-110 transition-transform duration-200 ease-in-out mt-3">
+                Choose Size
               </button>
             </Link>   
           </div>

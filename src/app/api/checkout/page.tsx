@@ -88,6 +88,7 @@ const Checkout = () => {
               image: item.image, // Product image
               price: item.price, // Product price
               inventory: item.inventory, // Quantity in the cart
+              selectedSize: item.selectedSize, // The size the shopper chose
             })),
             total: total,
             discount: discount,
@@ -152,7 +153,7 @@ const Checkout = () => {
             {cartItems.length > 0 ? (
               <div className="space-y-6">
                 {cartItems.map((item) => (
-                  <div key={item._id} className="flex items-center justify-between group">
+                  <div key={`${item._id}-${item.selectedSize ?? ""}`} className="flex items-center justify-between group">
                     <div className="flex items-center space-x-4">
                       {item.image && (
                         <div className="relative w-20 h-20 overflow-hidden rounded-lg">
@@ -166,6 +167,7 @@ const Checkout = () => {
                       )}
                       <div>
                         <h3 className="font-medium text-gray-900">{item.name}</h3>
+                        {item.selectedSize && <p className="text-sm text-gray-700">Size: {item.selectedSize}</p>}
                         <p className="text-sm text-gray-500">Quantity: {item.inventory}</p>
                       </div>
                     </div>

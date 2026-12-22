@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import AddToCartButton from "./AddToCartButton";
+import { Product } from "../../types/products";
 
 // Where the size app runs, e.g. http://localhost:3000. If it isn't set, the
 // page still works and simply has no "Find my size" button.
@@ -31,7 +33,9 @@ declare global {
   }
 }
 
-export default function SizePicker({ sizes, category }: { sizes: string[]; category: string }) {
+export default function SizePicker({ product }: { product: Product }) {
+  const { sizes, category } = product;
+  const hasSizes = sizes?.length > 0;
   const [selected, setSelected] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const widgetRef = useRef<HTMLDivElement>(null);
@@ -50,6 +54,8 @@ export default function SizePicker({ sizes, category }: { sizes: string[]; categ
 
   return (
     <div>
+      {hasSizes && (
+      <>
       {SIZE_API && chartId && (
         <Script src={`${SIZE_API}/widget/widget.js`} onReady={() => setReady(true)} />
       )}
@@ -72,6 +78,9 @@ export default function SizePicker({ sizes, category }: { sizes: string[]; categ
           </button>
         ))}
       </div>
+      </>
+      )}
+      <AddToCartButton product={product} size={selected} />
     </div>
   );
 }

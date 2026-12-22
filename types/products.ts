@@ -21,6 +21,7 @@ export interface Product {
     current: string;
   };
   inventory: number;
+  selectedSize?: string; // The size the shopper chose (cart only)
 }
 
 // Define the CartItem type
@@ -35,4 +36,5 @@ export interface CartItem {
   };
   price: number;
   inventory: number; // Quantity in the cart
+  selectedSize?: string; // The size the shopper chose
 }

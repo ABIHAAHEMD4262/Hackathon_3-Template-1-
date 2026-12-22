@@ -4,14 +4,18 @@ import Swal from "sweetalert2";
 import { addToCart } from "@/app/actions/action";
 import { Product } from "../../types/products";
 
-export default function AddToCartButton({ product }: { product: Product }) {
+export default function AddToCartButton({ product, size }: { product: Product; size: string | null }) {
   const handleClick = () => {
-    addToCart(product);
+    if (product.sizes?.length > 0 && !size) {
+      Swal.fire({ icon: "info", title: "Please choose a size first" });
+      return;
+    }
+    addToCart(product, size ?? undefined);
     // Same message as the shop page.
     Swal.fire({
       position: "top-right",
       icon: "success",
-      title: `${product.name} added to cart`,
+      title: `${product.name}${size ? ` (${size})` : ""} added to cart`,
       showConfirmButton: false,
       timer: 1000,
     });

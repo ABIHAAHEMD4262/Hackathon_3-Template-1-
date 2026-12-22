@@ -17,7 +17,7 @@ const CartPage = () => {
     setCartItems(getCartItems());
   }, []);
 
-  const handleRemove = (id: string) => {
+  const handleRemove = (id: string, size?: string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You will not be able to recover this item!",
@@ -28,26 +28,26 @@ const CartPage = () => {
       confirmButtonText: "Yes, remove it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        removeCartItem(id);
+        removeCartItem(id, size);
         setCartItems(getCartItems());
         Swal.fire("Removed!", "Item has been removed.", "success");
       }
     });
   };
 
-  const handleQuantityChange = (id: string, quantity: number) => {
-    updateCartQuantity(id, quantity);
+  const handleQuantityChange = (id: string, quantity: number, size?: string) => {
+    updateCartQuantity(id, quantity, size);
     setCartItems(getCartItems());
   };
 
-  const handleIncrement = (id: string) => {
-    const product = cartItem.find((item) => item._id === id);
-    if (product) handleQuantityChange(id, product.inventory + 1);
+  const handleIncrement = (id: string, size?: string) => {
+    const product = cartItem.find((item) => item._id === id && item.selectedSize === size);
+    if (product) handleQuantityChange(id, product.inventory + 1, size);
   };
 
-  const handleDecrement = (id: string) => {
-    const product = cartItem.find((item) => item._id === id);
-    if (product && product.inventory > 1) handleQuantityChange(id, product.inventory - 1);
+  const handleDecrement = (id: string, size?: string) => {
+    const product = cartItem.find((item) => item._id === id && item.selectedSize === size);
+    if (product && product.inventory > 1) handleQuantityChange(id, product.inventory - 1, size);
   };
 
   // ✅ Calculate Total Price with Discount
@@ -111,7 +111,7 @@ const CartPage = () => {
             {/* Cart Items List */}
             <div className="lg:col-span-2 space-y-6">
               {cartItem.map((item) => (
-                <div key={item._id} className="flex items-center bg-white p-5 shadow-md rounded-lg">
+                <div key={`${item._id}-${item.selectedSize ?? ""}`} className="flex items-center bg-white p-5 shadow-md rounded-lg">
                   {/* Product Image */}
                   {item.image && (
                     <Image
@@ -125,6 +125,7 @@ const CartPage = () => {
                   {/* Product Details */}
                   <div className="ml-5 flex-1">
                     <h2 className="text-lg font-semibold">{item.name}</h2>
+                    {item.selectedSize && <p className="text-gray-700">Size: {item.selectedSize}</p>}
                     <p className="text-gray-500">
                       ${item.price.toFixed(2)}{" "}
                       {item.discountPercent ? (
@@ -136,7 +137,7 @@ const CartPage = () => {
                   {/* Quantity Controls */}
                   <div className="flex items-center space-x-3">
                     <button
-                      onClick={() => handleDecrement(item._id)}
+                      onClick={() => handleDecrement(item._id, item.selectedSize)}
                       className="w-8 h-8 bg-gray-300 hover:bg-gray-400 text-black rounded-full flex justify-center items-center"
                       aria-label="Decrease quantity"
                     >
@@ -144,7 +145,7 @@ const CartPage = () => {
                     </button>
                     <span className="text-lg font-medium">{item.inventory}</span>
                     <button
-                      onClick={() => handleIncrement(item._id)}
+                      onClick={() => handleIncrement(item._id, item.selectedSize)}
                       className="w-8 h-8 bg-gray-300 hover:bg-gray-400 text-black rounded-full flex justify-center items-center"
                       aria-label="Increase quantity"
                     >
@@ -154,7 +155,7 @@ const CartPage = () => {
 
                   {/* Remove Button */}
                   <button
-                    onClick={() => handleRemove(item._id)}
+                    onClick={() => handleRemove(item._id, item.selectedSize)}
                     className="ml-6 text-red-500 hover:text-red-700"
                     aria-label="Remove item"
                   >

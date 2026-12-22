@@ -83,6 +83,11 @@ export default defineType({
               validation: (Rule) => Rule.required().min(0),
             }),
             defineField({
+              name: 'size',
+              title: 'Size',
+              type: 'string',
+            }),
+            defineField({
               name: 'quantity',
               title: 'Quantity',
               type: 'number',

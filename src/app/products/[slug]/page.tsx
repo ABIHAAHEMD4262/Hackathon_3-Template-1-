@@ -4,7 +4,6 @@ import { groq } from "next-sanity";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import SizePicker from "@/components/SizePicker";
-import AddToCartButton from "@/components/AddToCartButton";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -126,13 +125,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           )}
 
-          {/* Available Sizes */}
-          {product.sizes?.length > 0 && (
-            <SizePicker sizes={product.sizes} category={product.category} />
-          )}
-
-          {/* Add to Cart Button */}
-          <AddToCartButton product={product} />
+          {/* Sizes and Add to Cart Button */}
+          <SizePicker product={product} />
         </div>
       </div>
     </div>

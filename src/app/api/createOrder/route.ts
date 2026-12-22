@@ -11,13 +11,14 @@ export async function POST(request: Request) {
     const order = await client.create({
       _type: 'order',
       ...shippingDetails, // Spread shipping details (firstName, lastName, email, etc.)
-      cartItems: cartItems.map((item: CartItem) => ({
-        _key: Date.now().toString(), // Add a unique key
+      cartItems: cartItems.map((item: CartItem, index: number) => ({
+        _key: `${Date.now()}-${index}`, // Add a unique key for each line
         product: { _type: 'reference', _ref: item._id }, // Reference to the product
         name: item.name, // Product name
         image: item.image, // Product image
         price: item.price, // Product price
         quantity: item.inventory, // Quantity of the product in the cart
+        size: item.selectedSize, // The size the shopper chose
       })),
       total, // Total amount of the order
       discount, // Discount applied (if any)

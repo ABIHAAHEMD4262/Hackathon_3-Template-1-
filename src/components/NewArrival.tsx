@@ -6,8 +6,6 @@ import { client } from "@/sanity/lib/client";
 import {  four } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
 import Link from "next/link";
-import { addToCart } from "@/app/actions/action";
-import Swal from 'sweetalert2'
 
 
 const NewArrival = () => {
@@ -22,18 +20,6 @@ const NewArrival = () => {
     }
     fetchProduct();
   }, []);
-
-  const handleAddToCart = (e: React.MouseEvent, product:Product)=>{
-    e.preventDefault()
-    Swal.fire({
-      position:"top-right",
-      icon: "success",
-      title: `${product.name} added to cart`,
-      showConfirmButton : false,
-      timer : 1000
-    })
-    addToCart(product)
-  }
 
   if (!isClient) return null; // Avoid rendering on the server
 
@@ -66,8 +52,8 @@ const NewArrival = () => {
             <p className="mt-2 font-bold">{product.price}<span className="text-gray-400 font-bold line-through ml-2">{product.discountPercent}</span></p>
             </Link>
             <Link href={`/products/${product.slug.current}`}>
-            <button className="bg-black text-white font-semibold w-full py-3 rounded-lg shadow-md hover:shadow-lg hover:scale-110 transition-transform duration-200 ease-in-out mt-3" onClick={(e) => handleAddToCart(e, product)}>
-                Add To Cart
+            <button className="bg-black text-white font-semibold w-full py-3 rounded-lg shadow-md hover:shadow-lg hover:scale-110 transition-transform duration-200 ease-in-out mt-3">
+                Choose Size
               </button>
             </Link>
           </div>
