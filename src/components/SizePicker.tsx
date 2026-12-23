@@ -5,9 +5,9 @@ import Script from "next/script";
 import AddToCartButton from "./AddToCartButton";
 import { Product } from "../../types/products";
 
-// Where the size app runs, e.g. http://localhost:3000. If it isn't set, the
-// page still works and simply has no "Find my size" button.
-const SIZE_API = process.env.NEXT_PUBLIC_SIZE_API_URL;
+// Where the size app runs. Set NEXT_PUBLIC_SIZE_API_URL in .env.local to use
+// the one on your computer, e.g. http://localhost:3000.
+const SIZE_API = process.env.NEXT_PUBLIC_SIZE_API_URL || "https://sizerecommendationidea.vercel.app";
 
 // Which size chart each product category uses.
 const CHART_BY_CATEGORY: Record<string, string> = {
